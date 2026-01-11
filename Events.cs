@@ -1,19 +1,19 @@
-﻿using System;
-
-using Gh;
-
-namespace Tankard
+﻿namespace Tankard
 {
     public static class Events
     {
-        public delegate void GameLoadedHandler(SaveLoadManager manager);
+        // General Events
 
-        public static event GameLoadedHandler OnGameLoaded;
-
-        internal static void FireGameLoaded(SaveLoadManager manager)
+        public static event EventHandler BeforeGameBooted;
+        public static void InvokeBeforeGameBooted()
         {
-            TankardPlugin.Log.LogInfo("Firing OnGameLoaded event.");
-            OnGameLoaded?.Invoke(manager);
+            BeforeGameBooted?.Invoke(null, EventArgs.Empty);
+        }
+
+        public static event EventHandler AfterGameBooted;
+        public static void InvokeAfterGameBooted()
+        {
+            AfterGameBooted?.Invoke(null, EventArgs.Empty);
         }
     }
 }
